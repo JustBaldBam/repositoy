@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:mobile1/components/HomeScree.dart';
+import 'package:mobile1/components/HomeScreen.dart';
 import 'package:mobile1/components/MainDrawer.dart';
+import 'package:mobile1/screens/ProfileScreen.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -10,6 +11,21 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  int _selectIndex = 0;
+
+  void _navigateBottom(int index) {
+    setState(() {
+      _selectIndex = index;
+    });
+  }
+
+  final List<Widget> _pages = [
+    Center(child: Text('Home Page')),
+    Center(child: Text('Search')),
+    Center(child: Text('Heart')),
+    Center(child: Text('Profile Screen')),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,12 +57,17 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      drawer: Maindrawer(),
-      body: HomeScreen(),
+      // drawer: Maindrawer(),
+      body: _pages[_selectIndex],
+
       bottomNavigationBar: BottomNavigationBar(
+        unselectedItemColor: Colors.white,
+        currentIndex: _selectIndex,
+        onTap: _navigateBottom,
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.blue,
         selectedItemColor: Colors.black,
+        selectedFontSize: 14,
         showUnselectedLabels: false,
         showSelectedLabels: true,
         items: [
@@ -54,13 +75,18 @@ class _HomePageState extends State<HomePage> {
           BottomNavigationBarItem(
             icon: Icon(Icons.search),
             label: 'Search',
-            tooltip: 'Search',
+            tooltip: 'Heart',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.heart_broken),
-            label: 'Home',
+            label: 'Profile',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Home',
+            activeIcon: Icon(Icons.person_outline_rounded),
+            backgroundColor: Colors.amber,
+          ),
         ],
       ),
     );

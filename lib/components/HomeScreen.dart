@@ -17,12 +17,6 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Padding(
             padding: const EdgeInsets.all(20.0),
             child: Container(
-              child: Center(
-                child: Text(
-                  'Товч',
-                  style: TextStyle(color: Colors.white, fontSize: 28),
-                ),
-              ),
               decoration: BoxDecoration(
                 // borderRadius: BorderRadius.circular(15.0),
                 color: Colors.grey[300],
@@ -45,6 +39,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     spreadRadius: 1.0,
                   ),
                 ],
+              ),
+              child: Center(
+                child: Text(
+                  'Товч',
+                  style: TextStyle(color: Colors.white, fontSize: 28),
+                ),
               ),
             ),
           ),

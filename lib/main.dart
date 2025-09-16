@@ -17,7 +17,9 @@ class _FirstAppState extends State<FirstApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      home:  HomePage()
+      debugShowCheckedModeBanner: false,
+      home:  HomePage(),
+      theme: ThemeData.dark(),
     );
   }
 }
